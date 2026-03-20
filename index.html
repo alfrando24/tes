@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Input Data</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Form Input Data</h2>
+
+<input type="text" id="nama" placeholder="Nama">
+<input type="number" id="umur" placeholder="Umur">
+<input type="text" id="alamat" placeholder="Alamat">
+
+<button onclick="kirimData()">Kirim</button>
+
+<p id="status"></p>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbzLW8k6Hq_9IfwNb06GYXdtFH-8VU8l_TwGT4PPsOk6lxN7SoQbMzuLAOu6KmeP0aNSdA/exec";
+
+function kirimData() {
+  const data = {
+    nama: document.getElementById("nama").value,
+    umur: document.getElementById("umur").value,
+    alamat: document.getElementById("alamat").value
+  };
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    document.getElementById("status").innerText = "Data berhasil dikirim!";
+  })
+  .catch(err => {
+    document.getElementById("status").innerText = "Gagal kirim!";
+  });
+}
+</script>
+
+</body>
+</html>
